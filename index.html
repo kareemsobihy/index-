@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>مغسلة السجاد الفاخرة</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&amp;display=swap"
+    rel="stylesheet">
+  <style>
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    * {
+      font-family: 'Tajawal', sans-serif;
+      box-sizing: border-box;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .product-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cart-badge {
+      animation: pop 0.3s ease;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0.5)
+      }
+
+      70% {
+        transform: scale(1.2)
+      }
+
+      100% {
+        transform: scale(1)
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .fade-in-delay-1 {
+      animation-delay: 0.1s;
+      opacity: 0;
+    }
+
+    .fade-in-delay-2 {
+      animation-delay: 0.2s;
+      opacity: 0;
+    }
+
+    .fade-in-delay-3 {
+      animation-delay: 0.3s;
+      opacity: 0;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%)
+      }
+
+      to {
+        transform: translateX(0)
+      }
+    }
+
+    .cart-panel {
+      animation: slideIn 0.3s ease;
+    }
+
+    .toast-anim {
+      animation: fadeIn 0.3s ease, fadeOut 0.3s ease 1.7s forwards;
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        transform: translateY(-20px)
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+        opacity: 0
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1
+      }
+    }
+
+    .cart-slide-up {
+      animation: slideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+
+<body class="h-full bg-[#0a0f1a] text-white overflow-auto w-full">
+  <div id="app" class="w-full h-full flex flex-col"><!-- Navbar -->
+    <nav class="bg-[#0f1629] border-b border-[#1e2a4a] sticky top-0 z-50 w-full">
+      <div class="w-full px-2 sm:px-4 py-2 sm:py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <div class="w-10 h-10 rounded-xl bg-[#f59e0b] flex items-center justify-center">
+            <i data-lucide="zap" style="width:50px;height:40px;color:#0a0f1a"><img
+                src="img/Brown And Cream Modern Carpet Cleaning Services Instagram Post.jpg" alt=""></i>
+          </div><span id="navStoreName" class="text-xl font-bold text-[#f59e0b]">مغسلة السلام للسجاد
+            والمفروشات</span>
+        </div>
+        <div class="hidden md:flex items-center gap-3 lg:gap-6"><a href="#hero"
+            class="text-gray-300 hover:text-[#f59e0b] transition font-medium text-sm">الرئيسية</a> <a href="#products"
+            class="text-gray-300 hover:text-[#f59e0b] transition font-medium text-sm">المنتجات</a> <a href="#about"
+            class="text-gray-300 hover:text-[#f59e0b] transition font-medium text-sm">من نحن</a> <a href="#contact"
+            class="text-gray-300 hover:text-[#f59e0b] transition font-medium text-sm">تواصل</a>
+        </div>
+        <div class="flex items-center gap-1 sm:gap-2 flex-shrink-0"><button onclick="toggleCart()"
+            class="relative p-1.5 sm:p-2 rounded-lg hover:bg-[#1e2a4a] transition"> <i data-lucide="shopping-cart"
+              style="width:18px;height:18px;color:#f59e0b;"></i> <span id="cartCount"
+              class="hidden absolute -top-1 -left-1 w-4 sm:w-5 h-4 sm:h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold cart-badge">0</span>
+          </button> <button onclick="toggleMobileMenu()" class="md:hidden p-1.5 sm:p-2 rounded-lg hover:bg-[#1e2a4a]">
+            <i data-lucide="menu" style="width:18px;height:18px;color:white;"></i> </button>
+        </div>
+      </div><!-- Mobile Menu -->
+      <div id="mobileMenu" class="hidden md:hidden border-t border-[#1e2a4a] px-2 sm:px-4 py-2 space-y-1"><a
+          href="#hero" class="block py-2 text-gray-300 hover:text-[#f59e0b] cursor-pointer text-sm"
+          onclick="toggleMobileMenu()">الرئيسية</a> <a href="#products"
+          class="block py-2 text-gray-300 hover:text-[#f59e0b] cursor-pointer text-sm"
+          onclick="toggleMobileMenu()">المنتجات</a> <a href="#about"
+          class="block py-2 text-gray-300 hover:text-[#f59e0b] cursor-pointer text-sm" onclick="toggleMobileMenu()">من
+          نحن</a> <a href="#contact" class="block py-2 text-gray-300 hover:text-[#f59e0b] cursor-pointer text-sm"
+          onclick="toggleMobileMenu()">تواصل</a>
+      </div>
+    </nav><!-- Toast -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[100] hidden px-2">
+      <div
+        class="bg-green-600 text-white px-4 py-2 sm:px-6 sm:py-3 rounded-xl shadow-2xl font-bold toast-anim flex items-center gap-2 text-sm sm:text-base">
+        <i data-lucide="check-circle" style="width:18px;height:18px;"></i> <span id="toastMsg">تمت الإضافة</span>
+      </div>
+    </div><!-- Cart Overlay -->
+    <div id="cartOverlay" class="hidden fixed inset-0 bg-black/60 z-50" onclick="toggleCart()"></div>
+    <!-- Checkout Modal -->
+    <div id="checkoutOverlay" class="hidden fixed inset-0 bg-black/60 z-50" onclick="closeCheckout()"></div>
+    <div id="checkoutPanel" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 overflow-auto">
+      <div class="bg-[#0f1629] border border-[#1e2a4a] rounded-2xl w-full sm:max-w-md max-h-screen overflow-auto">
+        <div class="flex items-center justify-between p-3 sm:p-5 border-b border-[#1e2a4a] sticky top-0 bg-[#0f1629]">
+          <h2 class="text-lg sm:text-xl font-bold text-[#f59e0b]">🛒 ملخص الطلب</h2><button onclick="closeCheckout()"
+            class="p-1.5 rounded-lg hover:bg-[#1e2a4a]"> <i data-lucide="x" style="width:20px;height:20px;"></i>
+          </button>
+        </div>
+        <div class="p-3 sm:p-6 space-y-3 sm:space-y-4">
+          <div id="checkoutItems" class="space-y-2 max-h-64 overflow-auto"></div>
+          <div class="bg-[#0a0f1a] rounded-xl p-3 sm:p-4 border border-[#1e2a4a]">
+            <p class="text-gray-400 text-xs sm:text-sm mb-1 sm:mb-2">💰 الإجمالي:</p>
+            <p id="checkoutTotal" class="text-[#f59e0b] font-black text-xl sm:text-2xl">0 ر.س</p>
+          </div><button onclick="submitCheckout()"
+            class="w-full bg-[#f59e0b] hover:bg-[#d97706] text-[#0a0f1a] font-bold py-2.5 sm:py-3 rounded-xl transition text-sm sm:text-base">✓
+            إرسال الطلب عبر WhatsApp</button>
+        </div>
+      </div>
+    </div><!-- Details Modal -->
+    <div id="detailsOverlay" class="hidden fixed inset-0 bg-black/60 z-40" onclick="closeDetails()"></div>
+    <div id="detailsPanel" class="hidden fixed inset-0 z-40 flex items-center justify-center p-2 overflow-auto">
+      <div class="bg-[#0f1629] border border-[#1e2a4a] rounded-2xl w-full sm:max-w-md max-h-screen overflow-auto">
+        <div class="flex items-center justify-between p-3 sm:p-5 border-b border-[#1e2a4a] sticky top-0 bg-[#0f1629]">
+          <h2 id="detailsTitle" class="text-lg sm:text-xl font-bold text-[#f59e0b] truncate"></h2><button
+            onclick="closeDetails()" class="p-1.5 rounded-lg hover:bg-[#1e2a4a] flex-shrink-0"> <i data-lucide="x"
+              style="width:20px;height:20px;"></i> </button>
+        </div>
+        <div class="p-3 sm:p-6 space-y-3 sm:space-y-6"><img id="detailsImage" src="" alt=""
+            class="w-full h-40 sm:h-64 object-cover rounded-2xl"
+            onerror="console.error('Image failed:', this.src); this.style.background='#1e2a4a';">
+          <div id="detailsBadge"></div>
+          <div id="detailsPrice" class="bg-[#0a0f1a] rounded-xl p-3 sm:p-4"></div>
+          <div id="detailsDesc" class="text-gray-300 leading-relaxed text-sm"></div>
+          <div class="bg-[#0a0f1a] rounded-xl p-3 sm:p-4">
+            <h3 class="font-bold text-xs sm:text-sm mb-2 sm:mb-3">📋 المميزات:</h3>
+            <ul id="detailsFeatures" class="space-y-1 sm:space-y-2 text-xs sm:text-sm text-gray-300"></ul>
+          </div>
+          <div class="flex gap-2 sm:gap-3"><button onclick="addToCartFromDetails()"
+              class="flex-1 bg-[#f59e0b] hover:bg-[#d97706] text-[#0a0f1a] font-bold py-2 sm:py-3 rounded-xl transition text-sm sm:text-base">أضف
+              للسلة</button> <button onclick="checkoutFromDetails()"
+              class="flex-1 border-2 border-[#f59e0b] text-[#f59e0b] hover:bg-[#f59e0b]/10 font-bold py-2 sm:py-3 rounded-xl transition text-sm sm:text-base">اشتري
+              الآن</button>
+          </div>
+        </div>
+      </div>
+    </div><!-- Cart Sidebar -->
+    <div id="cartPanel"
+      class="hidden fixed top-0 left-0 h-full w-full max-w-xs sm:max-w-sm bg-[#0f1629] z-50 border-r border-[#1e2a4a] flex flex-col cart-panel">
+      <div class="flex items-center justify-between p-3 sm:p-5 border-b border-[#1e2a4a] sticky top-0 bg-[#0f1629]">
+        <h2 class="text-lg sm:text-xl font-bold text-[#f59e0b]">🛒 سلة التسوق</h2><button onclick="toggleCart()"
+          class="p-1.5 rounded-lg hover:bg-[#1e2a4a]"> <i data-lucide="x" style="width:20px;height:20px;"></i> </button>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-auto p-3 sm:p-5 space-y-3 sm:space-y-4"></div>
+      <div id="cartFooter" class="border-t border-[#1e2a4a] p-3 sm:p-5 sticky bottom-0 bg-[#0f1629]">
+        <div class="flex justify-between text-base sm:text-lg font-bold mb-3 sm:mb-4"><span>المجموع:</span> <span
+            id="cartTotal" class="text-[#f59e0b]">0 ر.س</span>
+        </div><button onclick="submitCheckout()"
+          class="w-full bg-[#f59e0b] hover:bg-[#d97706] text-[#0a0f1a] font-bold py-2.5 sm:py-3 rounded-xl transition text-sm sm:text-base">إتمام
+          الشراء</button>
+      </div>
+    </div>
+    <main class="flex-1 w-full"><!-- Hero -->
+      <section class="relative overflow-hidden w-full">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#f59e0b]/10 via-transparent to-[#3b82f6]/10"></div>
+        <div class="w-full px-2 sm:px-4 py-8 sm:py-12 md:py-24 relative">
+          <div class="text-center max-w-3xl mx-auto">
+            <div
+              class="inline-block px-2 sm:px-4 py-1 sm:py-1.5 bg-[#f59e0b]/20 text-[#f59e0b] rounded-full text-xs sm:text-sm font-bold mb-2 sm:mb-4">
+              🧼 خدمات التنظيف المتميزة
+            </div>
+            <h1 id="heroTitle" class="text-xl sm:text-3xl md:text-5xl font-black mb-2 sm:mb-4 leading-tight fade-in">
+              مغسلة <span class="text-[#f59e0b]">السجاد الفاخرة</span></h1>
+            <p id="heroSubtitle"
+              class="text-xs sm:text-base md:text-lg text-gray-400 mb-3 sm:mb-6 fade-in fade-in-delay-1">تنظيف احترافي
+              للسجاد بأحدث التقنيات مع ضمان الجودة والحفاظ على الألوان</p>
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 fade-in fade-in-delay-2"><button
+                onclick="filterProducts('all'); document.getElementById('products').scrollIntoView({behavior:'smooth'})"
+                class="bg-[#f59e0b] hover:bg-[#d97706] text-[#0a0f1a] font-bold px-3 sm:px-6 py-1.5 sm:py-2.5 rounded-xl transition text-xs sm:text-base">تسوق
+                الآن</button> <button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})"
+                class="border-2 border-[#1e2a4a] hover:border-[#f59e0b] px-3 sm:px-6 py-1.5 sm:py-2.5 rounded-xl transition font-medium text-xs sm:text-base">تعرف
+                علينا</button>
+            </div>
+          </div>
+        </div>
+      </section><!-- Features -->
+      <section class="max-w-7xl mx-auto px-4 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div
+            class="bg-[#0f1629] border border-[#1e2a4a] rounded-2xl p-5 text-center hover:border-[#f59e0b]/50 transition">
+            <div class="w-12 h-12 bg-[#f59e0b]/20 rounded-2xl flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="truck" style="width:100px;height:50px;color:#f59e0b"><img
+                  src="https://png.pngtree.com/png-clipart/20240321/original/pngtree-delivery-service-flat-color-png-image_14641192.png"
+                  alt=""></i>
+            </div>
+            <h3 class="font-bold text-base mb-2">توصيل وتسليم</h3>
+            <p class="text-gray-400 text-xs">نستقبل السجاد من المنزل وننظفه بعناية ثم نسلمه</p>
+          </div>
+          <div
+            class="bg-[#0f1629] border border-[#1e2a4a] rounded-2xl p-5 text-center hover:border-[#f59e0b]/50 transition">
+            <div class="w-12 h-12 bg-[#f59e0b]/20 rounded-2xl flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="shield-check" style="width:50px;height:50px;color:#f59e0b"><img
+                  src="https://i.pinimg.com/474x/87/c9/60/87c9606c021e05f81ac067f57d9433f8.jpg" alt=""></i>
+            </div>
+            <h3 class="font-bold text-base mb-2">حفظ الألوان</h3>
+            <p class="text-gray-400 text-xs">تقنيات متقدمة تحافظ على ألوان السجاد الأصلية</p>
+          </div>
+          <div
+            class="bg-[#0f1629] border border-[#1e2a4a] rounded-2xl p-5 text-center hover:border-[#f59e0b]/50 transition">
+            <div class="w-12 h-12 bg-[#f59e0b]/20 rounded-2xl flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="sparkles" style="width:50px;height:50px;color:#f59e0b"><img
+                  src="https://png.pngtree.com/png-vector/20220916/ourmid/pngtree-carpet-cleaner-vacuum-cleaning-machine-retro-carpet-cleaning-machine-vacuum-vacuuming-vector-png-image_9334710.png"
+                  alt=""></i>
+            </div>
+            <h3 class="font-bold text-base mb-2">تنظيف احترافي</h3>
+            <p class="text-gray-400 text-xs">فريق خبير بأحدث أجهزة التنظيف العميق والشامل</p>
+          </div>
+        </div>
+      </section><!-- Products Section -->
+      <section id="products" class="w-full px-2 sm:px-4 py-6 sm:py-12">
+        <div class="max-w-6xl mx-auto">
+          <div class="mb-4 sm:mb-6">
+            <h2 class="text-lg sm:text-2xl font-black">جميع <span class="text-[#f59e0b]">الخدمات</span></h2>
+          </div>
+          <div class="flex flex-wrap gap-1 sm:gap-2 mb-4 sm:mb-6 overflow-x-auto pb-2"><button
+              onclick="filterProducts('all')"
+              class="filter-btn active bg-[#f59e0b] text-[#0a0f1a] font-bold px-3 sm:px-4 py-1 sm:py-1.5 rounded-xl transition text-xs sm:text-sm whitespace-nowrap"
+              data-cat="all">الكل</button> <button onclick="filterProducts('premium')"
+              class="filter-btn bg-[#1e2a4a] hover:bg-[#f59e0b] hover:text-[#0a0f1a] font-bold px-3 sm:px-4 py-1 sm:py-1.5 rounded-xl transition text-xs sm:text-sm whitespace-nowrap"
+              data-cat="premium">فاخر</button> <button onclick="filterProducts('deep')"
+              class="filter-btn bg-[#1e2a4a] hover:bg-[#f59e0b] hover:text-[#0a0f1a] font-bold px-3 sm:px-4 py-1 sm:py-1.5 rounded-xl transition text-xs sm:text-sm whitespace-nowrap"
+              data-cat="deep">عميق</button> <button onclick="filterProducts('stain')"
+              class="filter-btn bg-[#1e2a4a] hover:bg-[#f59e0b] hover:text-[#0a0f1a] font-bold px-3 sm:px-4 py-1 sm:py-1.5 rounded-xl transition text-xs sm:text-sm whitespace-nowrap"
+              data-cat="stain">بقع</button> <button onclick="filterProducts('protection')"
+              class="filter-btn bg-[#1e2a4a] hover:bg-[#f59e0b] hover:text-[#0a0f1a] font-bold px-3 sm:px-4 py-1 sm:py-1.5 rounded-xl transition text-xs sm:text-sm whitespace-nowrap"
+              data-cat="protection">حماية</button>
+          </div>
+          <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-4">
+          </div>
+        </div>
+      </section><!-- About Section -->
+      <section id="about" class="max-w-4xl mx-auto px-4 py-12">
+        <h2 class="text-2xl font-black mb-6 text-center">من <span class="text-[#f59e0b]">نحن</span></h2>
+        <div class="bg-[#0f1629] border border-[#1e2a4a] rounded-2xl p-6 md:p-8 space-y-4">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-[#f59e0b] flex items-center justify-center"><i data-lucide="zap"
+                style="width:24px;height:24px;color:#0a0f1a"></i>
+            </div>
+            <div>
+              <h3 id="aboutStoreName" class="text-xl font-bold text-[#f59e0b]">مغسلة السلام للسجاد
+                والمفروشات</h3>
+              <p class="text-gray-400 text-sm">منذ 2026</p>
+            </div>
+          </div>
+          <p class="text-gray-300 leading-relaxed text-sm">نحن متخصصون في تنظيف وصيانة السجاد الفاخر بأعلى
+            معايير الجودة. فريقنا المدرب على أحدث تقنيات التنظيف يعمل على الحفاظ على جودة وألوان السجاد
+            الأصلية.</p>
+          <p class="text-gray-300 leading-relaxed text-sm">خدمنا أكثر من 5,000 عميل سعيد، ونقدم ضمان الرضا
+            100% مع خدمة الاستقبال والتسليم المجاني وعلاجات حماية متقدمة.</p>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6">
+            <div class="bg-[#0a0f1a] rounded-xl p-3 text-center">
+              <div class="text-2xl font-black text-[#f59e0b]">
+
+              </div>
+              <div class="text-gray-400 text-xs mt-1">
+                عميل سعيد
+              </div>
+            </div>
+            <div class="bg-[#0a0f1a] rounded-xl p-3 text-center">
+              <div class="text-2xl font-black text-[#f59e0b]">
+
+              </div>
+              <div class="text-gray-400 text-xs mt-1">
+                تصميم
+              </div>
+            </div>
+            <div class="bg-[#0a0f1a] rounded-xl p-3 text-center">
+              <div class="text-2xl font-black text-[#f59e0b]">
+
+              </div>
+              <div class="text-gray-400 text-xs mt-1">
+                سنة خبرة
+              </div>
+            </div>
+            <div class="bg-[#0a0f1a] rounded-xl p-3 text-center">
+              <div class="text-2xl font-black text-[#f59e0b]">
+
+              </div>
+              <div class="text-gray-400 text-xs mt-1">
+                استشارة
+              </div>
+            </div>
+          </div>
+        </div>
+      </section><!-- Contact Section -->
+      <section id="contact" class="max-w-4xl mx-auto px-4 py-12">
+        <h2 class="text-2xl font-black mb-6 text-center">تواصل <span class="text-[#f59e0b]">معنا</span></h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-[#0f1629] border border-[#1e2a4a] rounded-2xl p-6 space-y-4">
+            <h3 class="text-lg font-bold mb-4">معلومات التواصل</h3>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl b-[#f59e0b]/20 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="map-pin" style="width:50px;height:25px;color:#f59e0b"><img
+                    src="https://thumbs.dreamstime.com/b/new-location-revealed-find-us-map-pin-new-location-revealed-find-us-map-pin-visit-our-website-to-learn-352778330.jpg"
+                    alt=""></i>
+              </div>
+              <div>
+                <p class="text-gray-400 text-xs">العنوان</p>
+                <p class="font-medium text-sm"> المنزلة دقهلية :البر التاني بجوار مسجدالسلام</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl b-[#f59e0b]/20 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="phone" style="width:50px;height:40px;color:#f59e0b"><img
+                    src="https://www.shutterstock.com/image-illustration/golden-colour-whatsapp-icon-logo-260nw-2281603965.jpg"
+                    alt=""></i>
+              </div>
+              <div>
+                <p class="text-gray-400 text-xs">الهاتف</p>
+                <p class="font-medium text-sm" dir="ltr">01283073739</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl b-[#f59e0b]/20 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="mail" style="width:50px;height:40px;color:#f59e0b"><img
+                    src="https://t3.ftcdn.net/jpg/05/47/13/84/360_F_547138492_PWwxuV2V6iZtb7zaGT6ib4PH4nAlMYvI.jpg"
+                    alt=""></i>
+              </div>
+              <div>
+                <p class="text-gray-400 text-xs">البريد</p>
+                <p class="font-medium text-sm">kareemkoko637@gmail.com</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl b-[#f59e0b]/20 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="clock" style="width:50px;height:40px;color:#f59e0b"><img
+                    src="https://marketplace.canva.com/Oc4Jk/MAGjKoOc4Jk/1/tl/canva-gold-clock-icon-MAGjKoOc4Jk.png"
+                    alt=""></i>
+              </div>
+              <div>
+                <p class="text-gray-400 text-xs">ساعات العمل</p>
+                <p class="font-medium text-sm">10 ص - 11 م يومياً</p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-[#0f1629] border border-[#1e2a4a] rounded-2xl p-6">
+            <h3 class="text-lg font-bold mb-4">أرسل رسالة</h3>
+            <form onsubmit="handleContact(event)" class="space-y-3">
+              <div><label for="cName" class="block text-xs text-gray-400 mb-1">الاسم</label><input id="cName"
+                  type="text" required
+                  class="w-full bg-[#0a0f1a] border border-[#1e2a4a] rounded-xl px-3 py-2 text-sm focus:border-[#f59e0b] outline-none transition">
+              </div>
+              <div><label for="cEmail" class="block text-xs text-gray-400 mb-1">البريد
+                  الإلكتروني</label><input id="cEmail" type="email" required
+                  class="w-full bg-[#0a0f1a] border border-[#1e2a4a] rounded-xl px-3 py-2 text-sm focus:border-[#f59e0b] outline-none transition">
+              </div>
+              <div><label for="cMsg" class="block text-xs text-gray-400 mb-1">الرسالة</label><textarea id="cMsg"
+                  rows="3" required
+                  class="w-full bg-[#0a0f1a] border border-[#1e2a4a] rounded-xl px-3 py-2 text-sm focus:border-[#f59e0b] outline-none transition resize-none"></textarea>
+              </div><button type="submit"
+                class="w-full bg-[#f59e0b] hover:bg-[#d97706] text-[#0a0f1a] font-bold py-2.5 rounded-xl transition text-sm">إرسال</button>
+              <p id="contactSuccess" class="hidden text-green-400 text-center font-bold text-sm">✅ تم
+                إرسال رسالتك بنجاح!</p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main><!-- Footer -->
+    <footer class="bg-[#0f1629] border-t border-[#1e2a4a] mt-auto">
+      <div class="max-w-7xl mx-auto px-4 py-8 text-center text-gray-500 text-sm">
+        <p>© 2026 <span id="footerStoreName" class="text-[#f59e0b]">مغسلة السلام للسجاد والمفروشات</span> - جميع
+          الحقوق
+          محفوظة</p>
+      </div>
+    </footer>
+  </div>
+  <script>
+    const products = [
+      { id: 1, name: '  سجادة3*2 مودرن', price: 100, cat: 'premium', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbIHANqNFAggtLlRQsWTSlsqgXaQ0no7otfy1X3DHUrg&s', badge: 'خصم 15%', desc: 'خدمة التنظيف الفاخرة للسجاد الحريري والإيراني بأحدث التقنيات الاوروبية', features: ['إزالة الأوساخ العميقة', 'حفظ الألوان الأصلية', 'توصيل لاي مكان', 'ضمان الرضا 100%'] },
+      { id: 2, name: '  سجادة4*3 مودرن', price: 150, cat: 'deep', img: 'https://png.pngtree.com/thumb_back/fh260/background/20220209/pngtree-arabic-rug-with-floral-pettern-turkish-old-pattern-photo-image_2677347.jpg', badge: 'الأكثر طلباً', desc: 'غسيل عميق شامل يصل إلى جميع الألياف ويزيل الأتربة والأوساخ المتراكمة', features: ['إزالة الأوساخ العميقة', 'حفظ الألوان الأصلية', 'توصيل لاي مكان', 'ضمان الرضا 100%'] },
+      { id: 3, name: '   سجادة2*1 مودرن', price: 70, cat: 'stain', img: 'https://walyalahd.com/wp-content/uploads/2025/02/%D8%B3%D8%AC%D8%A7%D8%AF-%D9%85%D9%88%D8%AF%D8%B1%D9%86-%D8%A8%D9%8A%D8%AC-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%B1%D8%AE%D8%A7%D9%85%D9%8A-1-1.webp', badge: 'جديد', desc: 'متخصصة في إزالة البقع العنيدة والدهنية والقهوة والشوكولاتة دون إضعاف الألياف', features: ['إزالة الأوساخ العميقة', 'حفظ الألوان الأصلية', 'توصيل لاي مكان', 'ضمان الرضا 100%'] },
+      { id: 4, name: '  مشاياالمتر يبدا من', price: 20, cat: 'silk', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJ63hT59D1vHNGfPNkzF0f2nAShuK5GUNVMw&s', badge: '', desc: 'خدمة فاخرة جداً للسجاد الحريري والقيم العالية مع أفضل الرعاية', features: ['إزالة الأوساخ العميقة', 'حفظ الألوان الأصلية', 'توصيل لاي مكان', 'ضمان الرضا 100%'] },
+      { id: 5, name: ' سجاد كلاسيك', price: 90, cat: 'protection', img: 'https://m.media-amazon.com/images/I/91qd3MCCxfL.jpg', badge: 'جديد', desc: 'طلاء حماية شفاف يحمي السجاد من البقع والأوساخ والروطوبة للسنة القادمة', features: ['إزالة الأوساخ العميقة', 'حفظ الألوان الأصلية', 'توصيل لاي مكان', 'ضمان الرضا 100%'] }
+    ];
+
+
+    let cart = [];
+    let currentProductId = null;
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function showDetails(id) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+
+      currentProductId = id;
+      const discountPercent = product.badge && product.badge.includes('خصم') ? parseInt(product.badge) : 0;
+      const discountedPrice = product.price - (discountPercent > 0 ? Math.floor(product.price * discountPercent / 100) : 0);
+
+      document.getElementById('detailsTitle').textContent = product.name;
+      document.getElementById('detailsImage').src = product.img;
+
+      let badgeHtml = '';
+      if (product.badge) {
+        badgeHtml = `<span class="inline-block bg-[#f59e0b] text-[#0a0f1a] text-xs font-bold px-3 sm:px-4 py-1 sm:py-2 rounded-full">${product.badge}</span>`;
+      }
+      document.getElementById('detailsBadge').innerHTML = badgeHtml;
+
+      let priceHtml = '';
+      if (discountPercent > 0) {
+        priceHtml = `
+      <div class="mb-3">
+        <p class="text-gray-400 text-xs mb-1">📌 السعر قبل الخصم</p>
+        <span class="text-gray-400 line-through text-lg font-medium">${product.price} ج.م</span>
+      </div>
+      <div class="border-t border-[#1e2a4a] pt-3">
+        <p class="text-green-400 text-xs font-bold mb-1">✅ السعر بعد الخصم</p>
+        <div class="flex items-baseline gap-1 mb-2">
+          <span class="text-[#f59e0b] font-black text-2xl">${discountedPrice}</span>
+          <span class="text-[#f59e0b] font-medium">ج.م</span>
+        </div>
+        <p class="text-green-400 text-xs font-bold">💰 توفير: ${Math.floor(product.price * discountPercent / 100)} ج.م</p>
+      </div>
+    `;
+      } else {
+        priceHtml = `
+      <div>
+        <p class="text-gray-400 text-xs mb-1">💰 السعر</p>
+        <div class="flex items-baseline gap-1">
+          <span class="text-[#f59e0b] font-black text-2xl">${discountedPrice}</span>
+          <span class="text-[#f59e0b] font-medium">ج.م</span>
+        </div>
+      </div>
+    `;
+      }
+      document.getElementById('detailsPrice').innerHTML = priceHtml;
+
+      document.getElementById('detailsDesc').innerHTML = `<p>${product.desc}</p>`;
+
+      const featuresList = product.features.map(f => `<li>✅ ${f}</li>`).join('');
+      document.getElementById('detailsFeatures').innerHTML = featuresList;
+
+      document.getElementById('detailsOverlay').classList.remove('hidden');
+      document.getElementById('detailsPanel').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeDetails() {
+      document.getElementById('detailsOverlay').classList.add('hidden');
+      document.getElementById('detailsPanel').classList.add('hidden');
+      currentProductId = null;
+    }
+
+    function addToCartFromDetails() {
+      if (currentProductId) {
+        addToCart(currentProductId);
+        closeDetails();
+      }
+    }
+
+    function checkoutFromDetails() {
+      if (currentProductId) {
+        addToCart(currentProductId);
+        closeDetails();
+        setTimeout(() => checkout(), 500);
+      }
+    }
+
+    function createCard(p) {
+      const inCart = cart.find(c => c.id === p.id);
+      const discountPercent = p.badge && p.badge.includes('خصم') ? parseInt(p.badge) : 0;
+      const discountedPrice = p.price - (discountPercent > 0 ? Math.floor(p.price * discountPercent / 100) : 0);
+
+      return `<div class="product-card bg-[#0f1629] border border-[#1e2a4a] rounded-2xl overflow-hidden hover:shadow-xl hover:shadow-[#f59e0b]/5 group cursor-pointer" onclick="showDetails(${p.id})">
+    <div class="h-32 sm:h-44 bg-gradient-to-br from-[#1e2a4a] to-[#0a0f1a] flex items-center justify-center text-7xl relative overflow-hidden">
+      <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed:', this.src); this.style.display='none';">
+      ${p.badge ? `<span class="absolute top-2 right-2 bg-[#f59e0b] text-[#0a0f1a] text-xs font-bold px-2 py-1 rounded-full">${p.badge}</span>` : ''}
+    </div>
+    <div class="p-3 sm:p-4">
+      <h3 class="font-bold text-xs sm:text-sm mb-2 line-clamp-2">${p.name}</h3>
+      <div class="bg-[#0a0f1a] rounded-xl p-2 sm:p-3 mb-2 sm:mb-3 space-y-2 text-xs">
+        ${discountPercent > 0 ? `<div>
+          <p class="text-gray-500 text-xs font-medium mb-0.5">📌 قبل الخصم</p>
+          <span class="text-gray-400 line-through text-xs font-medium">${p.price} ر.س</span>
+        </div><div class="border-t border-[#1e2a4a] pt-1">
+          <p class="text-green-400 text-xs font-bold mb-0.5">✅ بعد الخصم</p>
+          <div class="flex items-baseline gap-1">
+            <span class="text-[#f59e0b] font-black text-lg">${discountedPrice}</span>
+            <span class="text-[#f59e0b] text-xs font-medium">ج.م</span>
+          </div>
+          <p class="text-green-400 text-xs font-bold mt-1">💰 توفير: ${Math.floor(p.price * discountPercent / 100)} ج.م</p>
+        </div>` : `<div>
+          <p class="text-gray-500 text-xs font-medium mb-0.5">💰 السعر</p>
+          <div class="flex items-baseline gap-1">
+            <span class="text-[#f59e0b] font-black text-lg">${discountedPrice}</span>
+            <span class="text-[#f59e0b] text-xs font-medium">ج.م</span>
+          </div>
+        </div>`}
+      </div>
+      <div class="flex items-center justify-between gap-1 sm:gap-2">
+        <button onclick="event.stopPropagation(); showDetails(${p.id})" class="flex-1 bg-[#3b82f6] hover:bg-[#1d4ed8] text-white font-bold px-2 py-1.5 rounded-lg transition text-xs flex items-center justify-center gap-1">
+          <i data-lucide="info" style="width:14px;height:14px;"></i>
+        </button>
+        <button onclick="event.stopPropagation(); addToCart(${p.id})" class="flex-1 bg-[#f59e0b] hover:bg-[#d97706] text-[#0a0f1a] font-bold px-2 py-1.5 rounded-lg transition text-xs flex items-center justify-center gap-1">
+          <i data-lucide="${inCart ? 'check' : 'shopping-cart'}" style="width:14px;height:14px;"></i>
+          <span class="hidden sm:inline">${inCart ? 'في السلة' : 'أضف'}</span>
+        </button>
+      </div>
+    </div>
+  </div>`;
+    }
+
+    function renderFeatured() {
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = products.map(createCard).join('');
+      lucide.createIcons();
+    }
+
+    function renderProducts(cat) {
+      const filtered = cat === 'all' ? products : products.filter(p => p.cat === cat);
+      document.getElementById('productsGrid').innerHTML = filtered.map(createCard).join('');
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.toggle('bg-[#f59e0b]', b.dataset.cat === cat);
+        b.classList.toggle('text-[#0a0f1a]', b.dataset.cat === cat);
+        b.classList.toggle('bg-[#1e2a4a]', b.dataset.cat !== cat);
+      });
+      lucide.createIcons();
+    }
+
+    function filterProducts(cat) { renderProducts(cat); }
+
+    function addToCart(id) {
+      const existing = cart.find(c => c.id === id);
+      if (existing) { existing.qty++; } else { cart.push({ ...products.find(p => p.id === id), qty: 1 }); }
+      updateCartUI();
+      showToast('تمت الإضافة للسلة ✅');
+      renderFeatured();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      updateCartUI();
+      renderFeatured();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) { removeFromCart(id); return; }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById('cartCount');
+      const total = cart.reduce((s, i) => s + i.qty, 0);
+      if (total > 0) { countEl.textContent = total; countEl.classList.remove('hidden'); countEl.classList.add('flex'); }
+      else { countEl.classList.add('hidden'); countEl.classList.remove('flex'); }
+
+      const itemsEl = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '<div class="flex flex-col items-center justify-center h-full text-gray-500 text-center py-8"><span class="text-5xl mb-3">🛒</span><p class="font-bold">السلة فارغة</p></div>';
+      } else {
+        itemsEl.innerHTML = cart.map((c, idx) => `
+      <div class="bg-[#0a0f1a] rounded-xl p-2 sm:p-3 flex items-center gap-3 cart-slide-up" style="animation-delay: ${idx * 0.1}s">
+        <img src="${c.img}" alt="${c.name}" loading="lazy" class="w-16 sm:w-20 h-16 sm:h-20 object-cover rounded-lg flex-shrink-0" onerror="console.error('Image failed:', this.src); this.style.background='#1e2a4a';">
+        <div class="flex-1 min-w-0">
+          <p class="font-bold text-xs sm:text-sm truncate">${c.name}</p>
+          <p class="text-[#f59e0b] font-bold text-xs sm:text-sm mt-1">${c.price * c.qty} ج.م</p>
+        </div>
+        <div class="flex flex-col items-center gap-1 flex-shrink-0">
+          <div class="flex items-center gap-1">
+            <button onclick="changeQty(${c.id},-1)" class="w-5 sm:w-6 h-5 sm:h-6 rounded-lg bg-[#1e2a4a] flex items-center justify-center hover:bg-red-500/30 transition text-xs font-bold">−</button>
+            <span class="w-4 text-center font-bold text-xs">${c.qty}</span>
+            <button onclick="changeQty(${c.id},1)" class="w-5 sm:w-6 h-5 sm:h-6 rounded-lg bg-[#1e2a4a] flex items-center justify-center hover:bg-green-500/30 transition text-xs font-bold">+</button>
+          </div>
+          <button onclick="removeFromCart(${c.id})" class="text-gray-500 hover:text-red-400 transition">
+            <i data-lucide="trash-2" style="width:14px;height:14px;"></i>
+          </button>
+        </div>
+      </div>`).join('');
+      }
+      document.getElementById('cartTotal').textContent = cart.reduce((s, i) => s + i.price * i.qty, 0) + ' ج.م';
+      lucide.createIcons();
+    }
+
+    function toggleCart() {
+      document.getElementById('cartOverlay').classList.toggle('hidden');
+      document.getElementById('cartPanel').classList.toggle('hidden');
+      updateCartUI();
+    }
+
+    function submitCheckout() {
+      const items = cart.map(c => `• ${c.name} (${c.qty}x) = ${c.price * c.qty} ج.م`).join('\n');
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const message = `مرحباً! أود شراء المنتجات التالية:\n\n${items}\n\n*الإجمالي: ${total} ج.م*`;
+
+      const whatsappUrl = `https://wa.me/+201283073739?text=${encodeURIComponent(message)}`;
+
+      window.open(whatsappUrl, '_blank');
+
+      cart = [];
+      updateCartUI();
+      toggleCart();
+      showToast('✅ تم إرسال طلبك! سيتم التواصل معك قريباً');
+      renderFeatured();
+    }
+
+    function checkout() {
+      submitCheckout();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2000);
+    }
+
+    function handleContact(e) {
+      e.preventDefault();
+      e.target.reset();
+      document.getElementById('contactSuccess').classList.remove('hidden');
+      setTimeout(() => document.getElementById('contactSuccess').classList.add('hidden'), 3000);
+    }
+
+    const defaultConfig = {
+      store_name: 'مغسلة السجاد الفاخرة',
+      hero_title: 'مغسلة السجاد الفاخرة',
+      hero_subtitle: 'تنظيف احترافي بأحدث التقنيات مع ضمان الرضا 100%',
+      background_color: '#0a0f1a',
+      surface_color: '#0f1629',
+      text_color: '#ffffff',
+      primary_action: '#f59e0b',
+      secondary_action: '#1e2a4a',
+      font_family: 'Tajawal',
+      font_size: 16
+    };
+
+    async function applyConfig(config) {
+      const c = { ...defaultConfig, ...config };
+      document.getElementById('navStoreName').textContent = c.store_name;
+      document.getElementById('aboutStoreName').textContent = c.store_name;
+      document.getElementById('footerStoreName').textContent = c.store_name;
+
+      const heroEl = document.getElementById('heroTitle');
+      heroEl.innerHTML = c.hero_title.replace(/(الكهربائية|الإلكترونية)/g, '<span class="text-[#f59e0b]">$1</span>');
+      document.getElementById('heroSubtitle').textContent = c.hero_subtitle;
+
+      document.body.style.backgroundColor = c.background_color;
+      document.querySelectorAll('.bg-\\[\\#0f1629\\]').forEach(el => el.style.backgroundColor = c.surface_color);
+
+      const font = c.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = `${font}, sans-serif`;
+
+      const base = c.font_size || defaultConfig.font_size;
+      document.body.style.fontSize = base + 'px';
+    }
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: applyConfig,
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.background_color || defaultConfig.background_color, set: v => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => config.surface_color || defaultConfig.surface_color, set: v => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: v => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.primary_action || defaultConfig.primary_action, set: v => { config.primary_action = v; window.elementSdk.setConfig({ primary_action: v }); } },
+          { get: () => config.secondary_action || defaultConfig.secondary_action, set: v => { config.secondary_action = v; window.elementSdk.setConfig({ secondary_action: v }); } },
+        ],
+        borderables: [],
+        fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: v => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+        fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: v => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } },
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['store_name', config.store_name || defaultConfig.store_name],
+        ['hero_title', config.hero_title || defaultConfig.hero_title],
+        ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+      ])
+    });
+
+    renderFeatured();
+    lucide.createIcons();
+  </script>
+  <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9e5b23950569c6b7',t:'MTc3NTA4MzY4Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
